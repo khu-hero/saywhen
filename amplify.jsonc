@@ -1,0 +1,9 @@
+{
+  // Amplify Gen 3. A static site: no backend, no environment variables, nothing to pay for on the Basic plan.
+  "name": "saywhen",
+  "deploy": {
+    "install": "npm ci",
+    "build": "npm run build",
+    "output_directory": "dist"
+  }
+}

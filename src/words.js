@@ -1,0 +1,57 @@
+export const WORDS = {
+  en: {
+    tagline: 'Write it the way you’d say it.',
+    placeholder: 'Dentist tomorrow at 3, and the history essay is due Friday',
+    try: 'Try one',
+    examples: [
+      'Dentist tomorrow at 3, and the history essay is due Friday',
+      'Coffee with Mina next Friday at 4pm at Blue Bottle',
+      'Gym every Mon and Wed at 7am',
+    ],
+    speak: 'Speak', stop: 'Stop', listening: 'Listening…',
+    micNote: 'Your browser turns speech into text, and some browsers use their own online service for it. Saywhen never receives the audio.',
+    micFail: 'The microphone did not work here. You can type instead.',
+    which: { title: 'What is it?', date: 'Which day?', time: (d) => `Which time on ${d}?`, timeOpen: 'What time?' },
+    allDay: 'All day', titlePh: 'Name this plan', set: 'Set',
+    today: 'Today', tomorrow: 'Tomorrow',
+    due: 'Due', add: (n) => (n === 1 ? 'Add to calendar' : `Add ${n} to calendar`), waiting: (n) => (n === 1 ? '1 still needs an answer' : `${n} still need an answer`),
+    overlaps: (t) => `Overlaps with ${t}`, past: 'This time has already passed', every: { daily: 'every day', weekly: (d) => `every ${d}` },
+    change: 'Change', week: 'Week', prev: 'Previous week', next: 'Next week', thisWeek: 'This week',
+    empty: 'Nothing planned this week. Write something above.',
+    ics: 'Download .ics', share: 'Copy share link', copied: 'Link copied. It holds this week’s plans, so send it only to people who may see them.', copyFail: 'Copy this link:',
+    added: (n) => (n === 1 ? 'Added' : `Added ${n}`), removed: 'Deleted', undo: 'Undo', notKept: 'Your browser is not keeping data, so plans will be gone when you close this tab.',
+    edit: 'Edit plan', save: 'Save', del: 'Delete', cancel: 'Cancel', title: 'Title', date: 'Date', from: 'From', to: 'To', place: 'Place',
+    shared: 'Someone shared this week with you', sharedAdd: 'Add these to my calendar', sharedClose: 'Not now',
+    foot: 'Your plans stay in this browser. There is no account and no server.',
+    legend: 'Yellow means Saywhen is not sure and will ask.', endsAfter: 'The end has to be later than the start.', repeats: 'Changes apply to every repeat.',
+    lead: 'Saywhen fills in only what you actually said. If a word can mean two things, it shows you both.',
+  },
+  ko: {
+    tagline: '말하듯이 적어 보세요.',
+    placeholder: '내일 3시 치과, 금요일까지 역사 과제 제출',
+    try: '예시로 해보기',
+    examples: ['내일 3시 치과, 금요일까지 역사 과제 제출', '다음 금요일 오후 4시 강남역에서 민아 만나기', '매주 월·수요일 오전 7시 헬스'],
+    speak: '말하기', stop: '멈추기', listening: '듣고 있어요…',
+    micNote: '음성은 브라우저가 글자로 바꾸고, 브라우저에 따라 자체 온라인 서비스를 쓰기도 해요. Saywhen은 음성을 받지 않아요.',
+    micFail: '여기서는 마이크를 쓸 수 없어요. 글로 적어 주세요.',
+    which: { title: '무슨 일정인가요?', date: '어느 날인가요?', time: (d) => `${d} 몇 시인가요?`, timeOpen: '몇 시인가요?' },
+    allDay: '하루 종일', titlePh: '일정 이름', set: '정하기',
+    today: '오늘', tomorrow: '내일',
+    due: '마감', add: (n) => (n === 1 ? '달력에 넣기' : `${n}개 달력에 넣기`), waiting: (n) => `${n}개는 답이 필요해요`,
+    overlaps: (t) => `‘${t}’ 일정과 겹쳐요`, past: '이미 지난 시간이에요', every: { daily: '매일', weekly: (d) => `매주 ${d}` },
+    change: '바꾸기', week: '한 주', prev: '지난주', next: '다음 주', thisWeek: '이번 주',
+    empty: '이번 주 일정이 없어요. 위에 적어 보세요.',
+    ics: '.ics 내려받기', share: '공유 링크 복사', copied: '링크를 복사했어요. 이번 주 일정이 들어 있으니 봐도 되는 사람에게만 보내세요.', copyFail: '이 링크를 복사하세요:',
+    added: (n) => `${n}개를 넣었어요`, removed: '삭제했어요', undo: '되돌리기', notKept: '브라우저가 데이터를 저장하지 않아서, 탭을 닫으면 일정이 사라져요.',
+    edit: '일정 고치기', save: '저장', del: '삭제', cancel: '취소', title: '이름', date: '날짜', from: '시작', to: '끝', place: '장소',
+    shared: '공유받은 한 주 일정이에요', sharedAdd: '내 달력에 넣기', sharedClose: '닫기',
+    foot: '일정은 이 브라우저에만 저장돼요. 계정도 서버도 없어요.',
+    legend: '노란색은 확실하지 않아서 물어볼 부분이에요.', endsAfter: '끝나는 시간이 시작보다 늦어야 해요.', repeats: '반복되는 일정 전체가 바뀌어요.',
+    lead: '적은 말에 있는 것만 채워요. 두 가지로 읽히면 둘 다 보여 드려요.',
+  },
+};
+const loc = (l) => (l === 'ko' ? 'ko-KR' : 'en-US');
+const utc = (iso) => new Date(`${iso}T00:00:00Z`);
+export const dayName = (iso, l, weekday = 'short') => utc(iso).toLocaleDateString(loc(l), { weekday, timeZone: 'UTC' });
+export const dayLabel = (iso, l) => utc(iso).toLocaleDateString(loc(l), { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' });
+export const clock = (min, l) => new Date(Date.UTC(2000, 0, 1, 0, min % 1440)).toLocaleTimeString(loc(l), { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' });
